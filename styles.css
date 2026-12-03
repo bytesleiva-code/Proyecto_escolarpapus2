@@ -1,0 +1,103 @@
+/* Colores que usamos, no me pregunten por qué morado, nos gustó y ya */
+:root {
+  --principal: #4b2e83; /* Evis: este es el morado, el chido */
+  --fondo: #f7f5fb; /* Levy: el fondo clarito, pa que no duela la vista */
+  --texto: #1f1b2d; /* Gustavo: el color de las letras, casi negro */
+  --aviso: #fff1c2; /* el amarillito de los avisos, no lo muevan */
+}
+
+/* Gustavo: esto lo vi en un video, si no lo ponemos todo se descuadra */
+* { box-sizing: border-box; }
+
+/* Levy: esto es pa que baje suavecito cuando le picas al menú */
+html { scroll-behavior: smooth; }
+
+/* Evis: aquí va todo lo de la página */
+body {
+  margin: 0; /* quita lo blanco feo de las orillas */
+  font-family: system-ui, Arial, sans-serif; /* la letra, la que puso Levy */
+  line-height: 1.6; /* pa que no se vea todo pegado */
+  background: var(--fondo); /* el fondo de arriba */
+  color: var(--texto); /* las letras de arriba */
+}
+
+/* Menú: esto lo andamos haciendo entre los 3 y nos costó un buen */
+header {
+  display: flex; /* Levy: esto lo pone uno al lado del otro */
+  flex-wrap: wrap; /* Gustavo: si no cabe, que se baje, no que se rompa */
+  justify-content: space-between; /* Evis: logo de un lado, menú del otro */
+  align-items: center; /* pa que quede centrado */
+  padding: 0 1rem;
+  background: var(--principal); /* morado otra vez */
+  color: white;
+}
+
+/* el logo, Escuela Segura */
+.logo { font-weight: bold; font-size: 1.3rem; }
+
+/* el menú, los links */
+nav { display: flex; flex-wrap: wrap; gap: 1rem; padding: .5rem 0; }
+nav a { color: white; } /* si no, salen azules feos */
+
+/* pa que no se haga bien ancho todo */
+main { max-width: 900px; margin: auto; padding: 1rem; }
+section { padding: 1.5rem 0; } /* espacio entre secciones */
+h1, h2, h3 { line-height: 1.2; }
+
+/* las tarjetitas, esta parte la hizo Levy y le quedó chida */
+.tarjetas {
+  display: grid; /* las acomoda en cuadritos */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* ni idea cómo funciona pero jala, no le muevan */
+  gap: 1rem; /* espacio entre ellas */
+  margin-top: 1rem;
+}
+
+/* las cajitas blancas */
+article, .caja {
+  background: white;
+  padding: 1rem; /* espacio por dentro */
+  border-radius: 12px; /* pa que no salgan cuadradas, que se vean bonitas */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .1); /* la sombrita, se ve pro */
+}
+
+/* la caja amarilla de aviso */
+.aviso { display: block; background: var(--aviso); padding: 1rem; border-radius: 8px; }
+
+/* los textitos de arriba del formulario */
+label { display: block; margin-top: .8rem; font-weight: bold; }
+select, textarea, button { font: inherit; padding: .6rem; border-radius: 8px; max-width: 100%; }
+textarea, form select { width: 100%; } /* pa que abarque todo */
+
+/* los botones, los hizo Gustavo */
+button {
+  margin: .8rem .4rem 0 0;
+  background: var(--principal);
+  color: white;
+  border: none;
+  cursor: pointer; /* pa que salga la manita */
+}
+button:disabled { opacity: .6; cursor: default; } /* cuando ya no se puede picar, se ve opaco */
+
+/* esto es pa los que usan Tab, pa que se vea dónde andan */
+a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #ff9f1c; /* borde naranja */
+  outline-offset: 2px;
+}
+
+/* si te falta algo, sale en rojo */
+.error { color: #a40000; }
+/* si todo bien, sale en verde */
+.exito { color: #146c2e; }
+
+[hidden] { display: none !important; } /* esto esconde cosas, no lo toquen */
+
+/* el pie de página, lo último */
+footer { text-align: center; padding: 1rem; background: #e9e4f5; }
+
+/* esto es pa celular, porque en compu se ve bien pero en cel se rompía todo */
+@media (max-width: 600px) {
+  header { justify-content: center; } /* en cel todo centrado */
+  h1 { font-size: 1.6rem; } /* título más chiquito */
+  button { width: 100%; } /* botones grandotes pa picarle fácil */
+}
+/* ya quedó weyes, no le muevan nada, así súbanlo a GitHub */

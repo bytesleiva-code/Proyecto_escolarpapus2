@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escuela Segura</title>
+  <!-- Conectamos el CSS, si no, la página se ve sin diseño -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Encabezado y menú - Lo armamos entre los 3, Evis puso la estructura, Levy los links -->
+  <header>
+    <p class="logo">Escuela Segura</p>
+    <!-- Menú principal, cada link lleva a una sección de la página -->
+    <nav aria-label="Principal">
+      <a href="#informacion">Información</a>
+      <a href="#cuestionario">¿Qué harías tú?</a>
+      <a href="#directorio">Apoyo</a>
+      <a href="#reporte">Reporte</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Sección de inicio - Presentación del proyecto, la redactamos entre los 3 -->
+    <section id="inicio">
+      <h1>Nadie debería sentirse inseguro en la escuela</h1>
+      <p>Aquí puedes informarte y conocer a quién acudir, ya seas estudiante o docente.</p>
+      <p>A veces cuesta confiar en que habrá una respuesta. Esta página busca orientar sobre los primeros pasos.</p>
+      <!-- Aviso de urgencia, lo pusimos porque si alguien está en peligro debe saber qué hacer -->
+      <aside class="aviso">
+        <strong>¿Es urgente?</strong> Si alguien está en peligro, llama al <a href="tel:911">911</a>
+        o busca de inmediato a una persona adulta de confianza.
+      </aside>
+    </section>
+
+    <!-- Sección de información - Aquí explicamos qué es bullying y discriminación -->
+    <section id="informacion">
+      <h2>Información</h2>
+      <div class="tarjetas">
+        <!-- Tarjeta 1: Bullying -->
+        <article>
+          <h3>Bullying</h3>
+          <p>Agresión intencional y repetida, con desequilibrio de poder. Puede ser física, verbal, social o digital.</p>
+        </article>
+        <!-- Tarjeta 2: Discriminación -->
+        <article>
+          <h3>Discriminación</h3>
+          <p>Trato desigual o excluyente por motivos como género, orientación sexual o condición socioeconómica.</p>
+        </article>
+        <!-- Tarjeta 3: Qué hacer si lo ves, esta parte la propuso Gustavo -->
+        <article>
+          <h3>Si lo presencias</h3>
+          <p>No te sumes ni compartas la burla. Acompaña a la persona y pide ayuda sin ponerte en riesgo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección del cuestionario - Aquí se conecta con el JS, Evis hizo la estructura y Levy revisó los ids -->
+    <section id="cuestionario">
+      <h2>¿Qué harías tú?</h2>
+      <p>Situaciones inventadas para reflexionar. No es un diagnóstico.</p>
+      <div class="caja">
+        <!-- Aquí el JS pone la pregunta, por eso está vacío -->
+        <p id="pregunta"></p>
+        <!-- Aquí el JS crea los botones de las opciones -->
+        <div id="opciones"></div>
+        <!-- Aquí sale si la respuesta estuvo bien, el aria-live es para que los lectores de pantalla lo lean -->
+        <p id="respuesta" aria-live="polite"></p>
+        <button type="button" id="siguiente" hidden>Siguiente</button>
+      </div>
+    </section>
+
+    <!-- Sección del directorio - El filtro lo controla el JS, nosotros solo pusimos las tarjetas -->
+    <section id="directorio">
+      <h2>Directorio de apoyo</h2>
+      <label for="filtro">Tipo de ayuda</label>
+      <select id="filtro">
+        <option value="todos">Todos</option>
+        <option value="escolar">Orientación escolar</option>
+        <option value="emergencia">Emergencia</option>
+        <option value="emocional">Apoyo emocional</option>
+        <option value="informacion">Información</option>
+      </select>
+      <div class="tarjetas">
+        <!-- Cada article tiene un data-tipo, así el filtro sabe cuál mostrar y cuál esconder -->
+        <article data-tipo="escolar">
+          <h3>Orientación escolar</h3>
+          <p>Pregunta en tu plantel por el área de orientación, su horario y ubicación.</p>
+        </article>
+        <article data-tipo="emergencia">
+          <h3>Emergencias 911</h3>
+          <p>Para situaciones de peligro inmediato.</p>
+        </article>
+        <article data-tipo="emocional">
+          <h3>Persona de confianza</h3>
+          <p>Habla con un familiar, docente o tutor. Pide apoyo psicológico si lo necesitas.</p>
+        </article>
+        <article data-tipo="informacion">
+          <h3>CONAPRED</h3>
+          <p><a href="https://www.conapred.org.mx">Información sobre el derecho a la no discriminación.</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección del simulador de reporte - Lo trabajamos entre los 3, Gustavo hizo el form -->
+    <section id="reporte">
+      <h2>Simulador de reporte</h2>
+      <!-- Aviso importante: es solo simulación, no se envía nada -->
+      <p class="aviso"><strong>Es una demostración.</strong> Nada se envía ni se guarda y ninguna autoridad lo recibirá. No escribas nombres ni datos personales.</p>
+      <!-- El novalidate es para que la validación la haga nuestro JS, no el navegador -->
+      <form id="formulario" class="caja" novalidate>
+        <label for="tipo">¿Qué ocurrió?</label>
+        <select id="tipo">
+          <option value="">Elige una opción</option>
+          <option>Bullying</option>
+          <option>Discriminación</option>
+          <option>No estoy segura o seguro</option>
+        </select>
+        <label for="lugar">¿Dónde?</label>
+        <select id="lugar">
+          <option value="">Elige una opción</option>
+          <option>Salón</option>
+          <option>Patio o pasillos</option>
+          <option>Internet</option>
+          <option>Otro</option>
+        </select>
+        <label for="descripcion">Descripción (mínimo 20 caracteres)</label>
+        <textarea id="descripcion" rows="4" maxlength="500"></textarea>
+        <button type="submit">Simular reporte</button>
+        <!-- Aquí sale el mensaje de error o de éxito -->
+        <p id="mensaje" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Pie de página - Cierre del proyecto -->
+  <footer>
+    <p>Proyecto escolar. No sustituye la ayuda profesional.</p>
+    <p>Elaborado por Evis Raul, Levy Ayala y Gustavo Esau.</p>
+  </footer>
+  <!-- Conectamos el JS al final para que primero cargue todo el HTML -->
+  <script src="script.js"></script>
+</body>
+</html>
